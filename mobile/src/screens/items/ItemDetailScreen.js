@@ -6,7 +6,6 @@ import {
   ActivityIndicator,
   Pressable,
   ScrollView,
-  Alert,
   Image
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -16,6 +15,7 @@ import { FavoriteContext } from '../../context/FavoriteContext';
 import { conversationApi, itemApi } from '../../services/api';
 import { mediaUrl } from '../../services/apiClient';
 import { colors, fonts } from '../../theme';
+import alert from '../../components/alert';
 import StackScrollGuard from '../../components/StackScrollGuard';
 import useStackHeaderInset from '../../components/useStackHeaderInset';
 
@@ -83,7 +83,7 @@ export default function ItemDetailScreen({ route, navigation }) {
   };
 
   const onAcquire = () => {
-    Alert.alert(
+    alert(
       'Obtenir cet objet',
       `Tu vas dépenser ${item.credit_price} crédits. Ensuite vous vous organisez en main propre.`,
       [
@@ -96,7 +96,7 @@ export default function ItemDetailScreen({ route, navigation }) {
             try {
               const result = await itemApi.acquire(itemId);
               setCurrentUser(result.user);
-              Alert.alert(
+              alert(
                 'C’est bon',
                 'Les crédits ont été transférés. Ouvre l’onglet Messages pour organiser la remise en main propre.'
               );
@@ -113,7 +113,7 @@ export default function ItemDetailScreen({ route, navigation }) {
   };
 
   const onDelete = () => {
-    Alert.alert('Supprimer l’annonce', 'Cette action est définitive.', [
+    alert('Supprimer l’annonce', 'Cette action est définitive.', [
       { text: 'Annuler', style: 'cancel' },
       {
         text: 'Supprimer',
@@ -173,7 +173,7 @@ export default function ItemDetailScreen({ route, navigation }) {
               try {
                 await favorites.toggle(item.id);
               } catch (err) {
-                Alert.alert('Favoris', err.message);
+                alert('Favoris', err.message);
               }
             }}
             accessibilityRole="button"

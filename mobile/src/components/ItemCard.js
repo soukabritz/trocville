@@ -1,5 +1,6 @@
 import React, { useContext } from 'react';
-import { View, Text, Pressable, Image, StyleSheet, Alert } from 'react-native';
+import { View, Text, Pressable, Image, StyleSheet } from 'react-native';
+import alert from './alert';
 
 import { CARD_BORDERS, colors, fonts } from '../theme';
 import { mediaUrl } from '../services/apiClient';
@@ -16,13 +17,13 @@ export default function ItemCard({ item, onPress, compact = false }) {
   const onHeart = async (event) => {
     event?.stopPropagation?.();
     if (isMine) {
-      Alert.alert('Favoris', 'Tu ne peux pas mettre tes propres annonces en favori.');
+      alert('Favoris', 'Tu ne peux pas mettre tes propres annonces en favori.');
       return;
     }
     try {
       await favorites.toggle(item.id);
     } catch (err) {
-      Alert.alert('Favoris', err.message);
+      alert('Favoris', err.message);
     }
   };
 
