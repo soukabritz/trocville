@@ -12,11 +12,11 @@ const createOffer = async ({ requestedItemId, proposedItemId, senderUserId }) =>
   const proposedItem = await itemRepository.findById(proposedItemId);
 
   if (!requestedItem || !proposedItem) {
-    throw new AppError('Objet demandé ou proposé introuvable.', 404);
+    throw new AppError('Objet demandÃ© ou proposÃ© introuvable.', 404);
   }
 
   if (requestedItem.status !== 'available' || proposedItem.status !== 'available') {
-    throw new AppError('Les deux objets doivent être disponibles.', 400);
+    throw new AppError('Les deux objets doivent Ãªtre disponibles.', 400);
   }
 
   if (requestedItem.user_id === senderUserId) {
@@ -24,7 +24,7 @@ const createOffer = async ({ requestedItemId, proposedItemId, senderUserId }) =>
   }
 
   if (proposedItem.user_id !== senderUserId) {
-    throw new AppError('Vous devez proposer un objet dont vous êtes propriétaire.', 403);
+    throw new AppError('Vous devez proposer un objet dont vous Ãªtes propriÃ©taire.', 403);
   }
 
   return tradeOfferRepository.createTradeOffer({
@@ -45,7 +45,7 @@ const updateOfferStatus = async ({ offerId, userId, status }) => {
 
   const allowed = NEXT_STATUS[offer.status] || [];
   if (!allowed.includes(status)) {
-    throw new AppError('Ce changement de statut n’est pas autorisé.', 400);
+    throw new AppError('Ce changement de statut nâ€™est pas autorisÃ©.', 400);
   }
 
   if (status === 'accepted' || status === 'refused') {
@@ -57,7 +57,7 @@ const updateOfferStatus = async ({ offerId, userId, status }) => {
   if (status === 'completed') {
     const isParticipant = offer.sender_user_id === userId || offer.receiver_user_id === userId;
     if (!isParticipant) {
-      throw new AppError('Seuls les participants peuvent clôturer le troc.', 403);
+      throw new AppError('Seuls les participants peuvent clÃ´turer le troc.', 403);
     }
   }
 

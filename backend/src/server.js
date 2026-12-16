@@ -8,11 +8,11 @@ async function start() {
   }
 
   app.listen(env.port, '0.0.0.0', () => {
-    console.log(`API TrocVille lancée sur le port ${env.port}`);
+    console.log(`API TrocVille lancÃ©e sur le port ${env.port}`);
   });
 }
 
 start().catch((error) => {
-  console.error('Démarrage impossible.', error);
+  console.error('DÃ©marrage impossible.', error);
   process.exit(1);
 });

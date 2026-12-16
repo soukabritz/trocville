@@ -56,7 +56,7 @@ const register = async ({ firstName, lastName, email, password, mainCity }) => {
   const normalizedEmail = String(email).trim().toLowerCase();
   const existing = await userRepository.findByEmailInsensitive(normalizedEmail);
   if (existing) {
-    throw new AppError('Un compte existe déjà avec cet email.', 409);
+    throw new AppError('Un compte existe dÃ©jÃ  avec cet email.', 409);
   }
 
   const passwordHash = await bcrypt.hash(password, 10);
@@ -89,12 +89,12 @@ const verifyEmail = async ({ email, code }) => {
   const latest = user ? await emailVerificationRepository.findLatest(user.id) : null;
 
   if (!user || user.email_verified) {
-    throw new AppError('Code incorrect ou expiré.', 401);
+    throw new AppError('Code incorrect ou expirÃ©.', 401);
   }
 
   if (!codeIsFresh(latest)) {
     await issueVerificationCode(user);
-    throw new AppError("Ce code n'est plus valable. Un nouveau code a été envoyé.", 401, 'CODE_EXPIRED');
+    throw new AppError("Ce code n'est plus valable. Un nouveau code a Ã©tÃ© envoyÃ©.", 401, 'CODE_EXPIRED');
   }
 
   if (!codeMatches(latest, code)) {
@@ -114,7 +114,7 @@ const resendVerification = async ({ email }) => {
   const normalizedEmail = String(email || '').trim().toLowerCase();
   const user = await userRepository.findByEmailInsensitive(normalizedEmail);
   if (!user || user.email_verified) {
-    throw new AppError('Aucun compte à confirmer pour cet email.', 404);
+    throw new AppError('Aucun compte Ã  confirmer pour cet email.', 404);
   }
   await issueVerificationCode(user);
   return { sent: true };
@@ -136,7 +136,7 @@ const login = async ({ email, password }) => {
   }
 
   if (user.email_verified === false) {
-    throw new AppError('Confirme ton email avec le code reçu.', 403, 'EMAIL_NOT_VERIFIED');
+    throw new AppError('Confirme ton email avec le code reÃ§u.', 403, 'EMAIL_NOT_VERIFIED');
   }
 
   return {
@@ -157,7 +157,7 @@ const loginWithGoogle = async ({ idToken, accessToken, acceptTerms }) => {
     user = await userRepository.findByEmailInsensitive(email);
     if (user) {
       if (user.google_sub && user.google_sub !== profile.sub) {
-        throw new AppError('Cet email est déjà lié à un autre compte Google.', 409);
+        throw new AppError('Cet email est dÃ©jÃ  liÃ© Ã  un autre compte Google.', 409);
       }
       const needsVerification = user.email_verified === false;
       if (!user.google_sub) {
@@ -179,10 +179,10 @@ const loginWithGoogle = async ({ idToken, accessToken, acceptTerms }) => {
     const emailName = email.split('@')[0].slice(0, 80) || 'Utilisateur';
     user = await userRepository.createUser({
       firstName: parsed.hasName ? parsed.firstName : emailName,
-      lastName: parsed.hasName ? parsed.lastName : '—',
+      lastName: parsed.hasName ? parsed.lastName : 'â€”',
       email,
       passwordHash: null,
-      mainCity: 'Non renseignée',
+      mainCity: 'Non renseignÃ©e',
       googleSub: profile.sub,
       emailVerified: true,
       termsAcceptedAt: new Date()
@@ -226,7 +226,7 @@ const resetPassword = async ({ email, code, password }) => {
   const user = await userRepository.findByEmailInsensitive(normalizedEmail);
   const latest = user ? await passwordResetRepository.findLatest(user.id) : null;
   if (!user || !user.password_hash || !codeMatches(latest, code)) {
-    throw new AppError('Code incorrect ou expiré.', 401);
+    throw new AppError('Code incorrect ou expirÃ©.', 401);
   }
 
   const passwordHash = await bcrypt.hash(password, 10);

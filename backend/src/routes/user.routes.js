@@ -13,7 +13,7 @@ router.put(
   '/me',
   authMiddleware,
   [
-    body('firstName').trim().notEmpty().withMessage('Le prénom est obligatoire.'),
+    body('firstName').trim().notEmpty().withMessage('Le prÃ©nom est obligatoire.'),
     body('lastName').trim().notEmpty().withMessage('Le nom est obligatoire.'),
     body('mainCity').trim().notEmpty().withMessage('La ville principale est obligatoire.'),
     validateRequest

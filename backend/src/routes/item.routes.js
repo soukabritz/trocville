@@ -18,11 +18,11 @@ router.post(
   uploadItemPhoto,
   [
     body('title').trim().notEmpty().withMessage('Le titre est obligatoire.'),
-    body('description').trim().isLength({ min: 10 }).withMessage('La description doit contenir au moins 10 caract�res.'),
-    body('categoryId').isInt({ min: 1 }).withMessage('La cat�gorie est obligatoire.'),
+    body('description').trim().isLength({ min: 10 }).withMessage('La description doit contenir au moins 10 caractères.'),
+    body('categoryId').isInt({ min: 1 }).withMessage('La catégorie est obligatoire.'),
     body('conditionState').isIn(['new', 'good', 'fair']).withMessage('Etat invalide.'),
     body('city').trim().notEmpty().withMessage('La ville est obligatoire.'),
-    body('creditPrice').isInt({ min: 10, max: 500 }).withMessage('Le prix doit �tre entre 10 et 500 cr�dits.'),
+    body('creditPrice').isInt({ min: 10, max: 500 }).withMessage('Le prix doit être entre 10 et 500 crédits.'),
     validateRequest
   ],
   itemController.createItem
@@ -34,11 +34,11 @@ router.put(
   uploadItemPhoto,
   [
     body('title').trim().notEmpty().withMessage('Le titre est obligatoire.'),
-    body('description').trim().isLength({ min: 10 }).withMessage('La description doit contenir au moins 10 caract�res.'),
-    body('categoryId').isInt({ min: 1 }).withMessage('La cat�gorie est obligatoire.'),
+    body('description').trim().isLength({ min: 10 }).withMessage('La description doit contenir au moins 10 caractères.'),
+    body('categoryId').isInt({ min: 1 }).withMessage('La catégorie est obligatoire.'),
     body('conditionState').isIn(['new', 'good', 'fair']).withMessage('Etat invalide.'),
     body('city').trim().notEmpty().withMessage('La ville est obligatoire.'),
-    body('creditPrice').isInt({ min: 10, max: 500 }).withMessage('Le prix doit �tre entre 10 et 500 cr�dits.'),
+    body('creditPrice').isInt({ min: 10, max: 500 }).withMessage('Le prix doit être entre 10 et 500 crédits.'),
     validateRequest
   ],
   itemController.updateItem

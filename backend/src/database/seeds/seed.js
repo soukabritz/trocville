@@ -7,7 +7,7 @@ const runSeed = async () => {
     ON CONFLICT (name) DO NOTHING
   `);
 
-  console.log('Seed categories terminé.');
+  console.log('Seed categories terminÃ©.');
   process.exit(0);
 };
 

@@ -24,7 +24,7 @@ const updateItem = async (itemId, userId, payload) => {
     throw new AppError('Annonce introuvable.', 404);
   }
   if (item.user_id !== userId) {
-    throw new AppError('Action non autorisùe.', 403);
+    throw new AppError('Action non autoris√©e.', 403);
   }
   if (!payload.imageUrl) {
     payload.imageUrl = item.image_url;
@@ -45,7 +45,7 @@ const acquireItem = async (itemId, buyerId) => {
       throw new AppError('Annonce introuvable.', 404);
     }
     if (item.status !== 'available') {
-      throw new AppError('Cet objet nùest plus disponible.', 400);
+      throw new AppError('Cet objet n‚Äôest plus disponible.', 400);
     }
     if (item.user_id === buyerId) {
       throw new AppError('Tu ne peux pas prendre ton propre objet.', 400);
@@ -57,7 +57,7 @@ const acquireItem = async (itemId, buyerId) => {
       throw new AppError('Utilisateur introuvable.', 404);
     }
     if (buyer.credits < item.credit_price) {
-      throw new AppError('Crùdits insuffisants.', 400);
+      throw new AppError('Cr√©dits insuffisants.', 400);
     }
 
     await client.query('SELECT id FROM users WHERE id = $1 FOR UPDATE', [item.user_id]);
@@ -101,7 +101,7 @@ const deleteItem = async (itemId, userId) => {
     throw new AppError('Annonce introuvable.', 404);
   }
   if (item.user_id !== userId) {
-    throw new AppError('Action non autorisùe.', 403);
+    throw new AppError('Action non autoris√©e.', 403);
   }
   await itemRepository.deleteItem(itemId);
 };

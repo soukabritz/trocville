@@ -9,10 +9,10 @@ const router = Router();
 router.post(
   '/register',
   [
-    body('firstName').trim().notEmpty().withMessage('Le prénom est obligatoire.'),
+    body('firstName').trim().notEmpty().withMessage('Le prÃ©nom est obligatoire.'),
     body('lastName').trim().notEmpty().withMessage('Le nom est obligatoire.'),
     body('email').isEmail().withMessage('Email invalide.'),
-    body('password').isLength({ min: 8 }).withMessage('Le mot de passe doit faire au moins 8 caractères.'),
+    body('password').isLength({ min: 8 }).withMessage('Le mot de passe doit faire au moins 8 caractÃ¨res.'),
     body('mainCity').trim().notEmpty().withMessage('La ville principale est obligatoire.'),
     body('acceptTerms')
       .custom((value) => value === true)
@@ -75,7 +75,7 @@ router.post(
   [
     body('email').isEmail().withMessage('Email invalide.'),
     body('code').trim().isLength({ min: 6, max: 6 }).withMessage('Le code doit faire 6 chiffres.'),
-    body('password').isLength({ min: 8 }).withMessage('Le mot de passe doit faire au moins 8 caractères.'),
+    body('password').isLength({ min: 8 }).withMessage('Le mot de passe doit faire au moins 8 caractÃ¨res.'),
     validateRequest
   ],
   authController.resetPassword
