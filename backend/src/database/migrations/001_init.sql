@@ -54,9 +54,9 @@ CREATE INDEX IF NOT EXISTS idx_messages_trade_offer_id ON messages(trade_offer_i
 
 INSERT INTO categories (name)
 VALUES
-  ('Electronique'),
+  ('Électronique'),
   ('Maison'),
-  ('Vetements'),
+  ('Vêtements'),
   ('Sports'),
   ('Livres'),
   ('Loisirs')

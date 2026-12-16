@@ -268,5 +268,5 @@ const styles = StyleSheet.create({
   },
   seeAll: { fontFamily: fonts.sansMed, color: colors.ink, marginBottom: 12 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 },
-  gridItem: { width: '50%', paddingHorizontal: 6 }
+  gridItem: { width: '50%', maxWidth: '50%', minWidth: 0, paddingHorizontal: 6 }
 });

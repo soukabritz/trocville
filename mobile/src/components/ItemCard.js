@@ -72,7 +72,7 @@ export default function ItemCard({ item, onPress, compact = false }) {
 
 const styles = StyleSheet.create({
   card: {
-    flex: 1,
+    width: '100%',
     backgroundColor: colors.white,
     borderRadius: 16,
     borderWidth: 1.5,
@@ -109,6 +109,6 @@ const styles = StyleSheet.create({
   tagText: { color: colors.white, fontFamily: fonts.sansBold, fontSize: 9, letterSpacing: 0.4 },
   body: { padding: 10, gap: 2 },
   meta: { color: colors.muted, fontFamily: fonts.sans, fontSize: 12 },
-  title: { fontFamily: fonts.serifMed, fontSize: 15, color: colors.ink },
+  title: { fontFamily: fonts.serifMed, fontSize: 15, lineHeight: 20, minHeight: 40, color: colors.ink },
   price: { fontFamily: fonts.sansBold, fontSize: 13, color: colors.orange, marginTop: 2 }
 });

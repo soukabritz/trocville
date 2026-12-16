@@ -293,8 +293,8 @@ export default function ItemsScreen({ navigation, route }) {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   list: { paddingHorizontal: 16, paddingBottom: 96 },
-  row: { gap: 10 },
-  col: { flex: 1 },
+  row: { justifyContent: 'space-between' },
+  col: { width: '48%', maxWidth: '48%', minWidth: 0 },
   center: { alignItems: 'center', padding: 20 },
   eyebrow: {
     marginTop: 8,
