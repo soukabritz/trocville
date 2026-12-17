@@ -105,6 +105,11 @@ describe('Protected routes', () => {
     expect(response.statusCode).toBe(401);
   });
 
+  test('DELETE /api/users/me without token returns 401', async () => {
+    const response = await request(app).delete('/api/users/me');
+    expect(response.statusCode).toBe(401);
+  });
+
   test('GET /api/users/me with a fake token returns 401', async () => {
     const response = await request(app)
       .get('/api/users/me')

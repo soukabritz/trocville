@@ -9,6 +9,8 @@ const router = Router();
 
 router.get('/me', authMiddleware, userController.getMe);
 
+router.delete('/me', authMiddleware, userController.deleteMe);
+
 router.put(
   '/me',
   authMiddleware,

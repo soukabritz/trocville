@@ -69,5 +69,6 @@ export const favoriteApi = {
 export const userApi = {
   me: () => request('/users/me'),
   get: (id) => request(`/users/${id}`),
-  update: (payload) => request('/users/me', { method: 'PUT', body: JSON.stringify(payload) })
+  update: (payload) => request('/users/me', { method: 'PUT', body: JSON.stringify(payload) }),
+  remove: () => request('/users/me', { method: 'DELETE' })
 };

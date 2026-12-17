@@ -18,6 +18,15 @@ const updateMe = async (req, res, next) => {
   }
 };
 
+const deleteMe = async (req, res, next) => {
+  try {
+    await userService.deleteAccount(req.user.id);
+    res.status(204).send();
+  } catch (error) {
+    next(error);
+  }
+};
+
 const getPublicProfile = async (req, res, next) => {
   try {
     const user = await userService.getPublicProfile(Number(req.params.id));
@@ -30,5 +39,6 @@ const getPublicProfile = async (req, res, next) => {
 module.exports = {
   getMe,
   updateMe,
+  deleteMe,
   getPublicProfile
 };

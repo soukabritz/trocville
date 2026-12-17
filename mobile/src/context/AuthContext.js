@@ -58,6 +58,13 @@ export function AuthProvider({ children }) {
         setCurrentUserState(null);
         await clearSession();
       },
+      deleteAccount: async () => {
+        await userApi.remove();
+        setAuthToken(null);
+        setToken(null);
+        setCurrentUserState(null);
+        await clearSession();
+      },
       login: async (email, password) => {
         const session = await authApi.login({ email, password });
         await applySession(session);

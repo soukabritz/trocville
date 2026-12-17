@@ -16,7 +16,7 @@ export const legalTexts = {
       'Ces informations servent à ouvrir le compte, afficher les annonces et faire fonctionner les échanges.',
       'Le code de confirmation et le code de mot de passe oublié sont envoyés par email via Brevo. Le mot de passe n’est pas écrit dans ces emails.',
       'Si tu choisis Gmail, Google confirme ton adresse. TrocVille ne reçoit pas le mot de passe Gmail.',
-      'Les données ne sont pas vendues. Pour une suppression, écris depuis l’adresse du compte à la personne qui porte le projet.'
+      'Les données ne sont pas vendues. Tu peux supprimer ton compte depuis ton profil. Les annonces, messages et crédits liés partent avec.'
     ]
   }
 };

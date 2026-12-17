@@ -18,6 +18,14 @@ const updateProfile = async (userId, payload) => {
   return toPublicUser(updated);
 };
 
+const deleteAccount = async (userId) => {
+  const user = await userRepository.findById(userId);
+  if (!user) {
+    throw new AppError('Utilisateur introuvable.', 404);
+  }
+  await userRepository.deleteById(userId);
+};
+
 const getPublicProfile = async (userId) => {
   const user = await userRepository.findById(userId);
   if (!user) {
@@ -35,5 +43,6 @@ const getPublicProfile = async (userId) => {
 module.exports = {
   getProfile,
   updateProfile,
+  deleteAccount,
   getPublicProfile
 };

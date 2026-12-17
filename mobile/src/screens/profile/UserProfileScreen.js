@@ -15,6 +15,7 @@ import { AuthContext } from '../../context/AuthContext';
 import { FavoriteContext } from '../../context/FavoriteContext';
 import { itemApi, userApi } from '../../services/api';
 import { mediaUrl } from '../../services/apiClient';
+import alert from '../../components/alert';
 import EmptyState from '../../components/EmptyState';
 import BrandBar from '../../components/BrandBar';
 import FabButton from '../../components/FabButton';
@@ -23,7 +24,7 @@ import { avatarColor, colors, fonts, initials } from '../../theme';
 
 export default function UserProfileScreen({ navigation, route }) {
   const topInset = useStackHeaderInset();
-  const { currentUser, signOut } = useContext(AuthContext);
+  const { currentUser, signOut, deleteAccount } = useContext(AuthContext);
   const favoriteState = useContext(FavoriteContext);
   const favoriteItems = favoriteState?.items || [];
   const refreshFavorites = favoriteState?.refresh;
@@ -37,6 +38,7 @@ export default function UserProfileScreen({ navigation, route }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [deleting, setDeleting] = useState(false);
 
   const load = useCallback(async () => {
     if (!profileId) {
@@ -66,6 +68,29 @@ export default function UserProfileScreen({ navigation, route }) {
       }
     }, [load, isMe, refreshFavorites])
   );
+
+  const confirmDelete = () => {
+    alert(
+      'Supprimer le compte',
+      'Tes annonces, tes messages et tes crédits seront effacés. Cette action est définitive.',
+      [
+        { text: 'Annuler', style: 'cancel' },
+        {
+          text: 'Supprimer',
+          style: 'destructive',
+          onPress: async () => {
+            setDeleting(true);
+            try {
+              await deleteAccount();
+            } catch (err) {
+              setDeleting(false);
+              alert('Suppression impossible', err.message);
+            }
+          }
+        }
+      ]
+    );
+  };
 
   const firstName = profile?.firstName || profile?.first_name || '';
   const lastName = profile?.lastName || profile?.last_name || '';
@@ -226,6 +251,17 @@ export default function UserProfileScreen({ navigation, route }) {
                 accessibilityLabel="Se déconnecter"
               >
                 <Text style={styles.logoutText}>Se déconnecter</Text>
+              </Pressable>
+              <Pressable
+                style={styles.deleteAccount}
+                onPress={confirmDelete}
+                disabled={deleting}
+                accessibilityRole="button"
+                accessibilityLabel="Supprimer mon compte"
+              >
+                <Text style={styles.deleteAccountText}>
+                  {deleting ? 'Suppression…' : 'Supprimer mon compte'}
+                </Text>
               </Pressable>
             </View>
           ) : null
@@ -392,5 +428,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.ink
   },
-  logoutText: { fontFamily: fonts.sansBold, color: colors.ink }
+  logoutText: { fontFamily: fonts.sansBold, color: colors.ink },
+  deleteAccount: {
+    marginTop: 4,
+    padding: 14,
+    borderRadius: 12,
+    alignItems: 'center'
+  },
+  deleteAccountText: { fontFamily: fonts.sansBold, color: colors.orange }
 });
